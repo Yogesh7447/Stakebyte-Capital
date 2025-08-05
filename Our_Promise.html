@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Promise | Stakebyte Capital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="Our_Promise.css">
+</head>
+<body>
+  <div class="promise-container">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <img src="2d.png" alt="Stakebyte Capital" class="logo-img">
+      </div>
+      <button class="hamburger">☰</button>
+      <nav class="site-nav">
+        <a href="index.html#home" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">About Us</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="Our_Promise.html" class="nav-link active">Our Promise</a>
+      </nav>
+    </header>
+
+    <!-- Promise Header -->
+    <div class="promise-header">
+      <h1>Our <span>Promise</span> To You</h1>
+      <p class="subtitle">Where Trust Meets Exceptional Returns</p>
+    </div>
+
+    <!-- Promise Cards -->
+    <div class="promise-content">
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+        <h3>Better Than Banks</h3>
+        <p>Our investment plans consistently outperform traditional options like FD, PPF, LIC, and ULIPs.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-eye"></i></div>
+        <h3>100% Transparent</h3>
+        <p>No hidden fees. No middlemen. No fine print.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-sync-alt"></i></div>
+        <h3>Flexible Investments</h3>
+        <p>Withdraw anytime, track performance real-time, and grow at your own pace.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-percentage"></i></div>
+        <h3>Compounding Returns</h3>
+        <p>Earn higher ROI through our smart compounding model.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Tech-Driven Platform</h3>
+        <p>Easy onboarding, dashboard access, and 24x7 investment tracking.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon-box"><i class="fas fa-handshake"></i></div>
+        <h3>Trust-Centric Approach</h3>
+        <p>We prioritize safety, privacy, and compliance with every transaction.</p>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <a href="index.html#contact" class="cta-button">Start Your Journey Today</a>
+    </div>
+  </div>
+
+  <script>
+    // Hamburger menu toggle
+    document.querySelector('.hamburger').addEventListener('click', () => {
+      document.querySelector('.site-nav').classList.toggle('active');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

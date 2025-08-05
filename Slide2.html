@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Platform - Your Financial Future</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your original CSS code is here */
+        /* Global Styles */
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #8BC34A;
+            --dark-color: #263238;
+            --light-color: #ECEFF1;
+            --text-color: #37474F;
+            --text-light: #607D8B;
+            --nav-button-color: #000000;
+            --nav-button-hover: #222222;
+            --cta-button-color: #000000;
+            --cta-button-hover: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* Header Styles */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1px 5%;
+            background-color: rgb(10, 9, 9);
+            box-shadow: 0 2px 10px rgba(193, 183, 183, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1px 5%;
+        }
+
+        .logo {
+            height: 140px;
+            width: auto;
+        }
+
+        /* Navigation Button Styles */
+        .main-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        /* Regular navigation buttons */
+        .main-nav a:not(.cta-nav) {
+            background-color: var(--nav-button-color);
+        }
+
+        .main-nav a:not(.cta-nav):hover {
+            background-color: var(--nav-button-hover);
+        }
+
+        /* CTA button */
+        .cta-nav {
+            background-color: var(--cta-button-color);
+            padding: 10px 20px;
+        }
+
+        .cta-nav:hover {
+            background-color: var(--cta-button-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+            padding: 1px 5%;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            animation: float 6s ease-in-out infinite;
+            padding: 12px 24px;
+            margin: 10px;
+            border-radius: 45px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .hero-cta {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .hero-cta:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Investment Plans Section */
+        .investment-plans {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .plans-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .plan-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(241, 239, 239, 0.1);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .plan-roi {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .plan-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 80px 5%;
+            background-color: var(--light-color);
+        }
+
+        .comparison-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-cell {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .table-row.header .table-cell {
+            font-weight: 700;
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .feature {
+            text-align: left !important;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: rgba(31, 231, 37, 0.1);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .testimonials-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px hsla(168, 14%, 93%, 0.051);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-content::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-weight: 600;
+        }
+
+        .author-details {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cta-form input {
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-form button {
+            padding: 15px;
+            background-color: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-form button:hover {
+            background-color: var(--light-color);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-logo img {
+            height: 250px;
+            width: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(236, 224, 224, 0.1);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Detailed Plans Table Section */
+        .plans-table-section {
+            padding: 60px 5%;
+            background-color: white;
+        }
+
+        .detailed-plans-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .detailed-plans-table .table-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            border-bottom: 1px solid #eee;
+        }
+
+        .detailed-plans-table .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .detailed-plans-table .table-cell {
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detailed-plans-table .table-row.header .table-cell {
+            font-weight: 700;
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .detailed-plans-table .table-row:nth-child(even) {
+            background-color: rgba(76, 175, 80, 0.05);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 5%;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .main-nav {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .detailed-plans-table .table-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .detailed-plans-table .table-row.header {
+                display: none;
+            }
+
+            .detailed-plans-table .table-cell {
+                text-align: left;
+                padding: 10px 15px;
+                border-bottom: 1px solid #eee;
+                justify-content: flex-start;
+            }
+
+            .detailed-plans-table .table-cell::before {
+                content: attr(data-label);
+                font-weight: 600;
+                width: 120px;
+                display: inline-block;
+                color: var(--primary-color);
+            }
+
+            .detailed-plans-table .table-row {
+                display: block;
+                margin-bottom: 20px;
+                border-bottom: 2px solid var(--primary-color);
+            }
+
+            .detailed-plans-table .table-row:last-child {
+                margin-bottom: 0;
+            }
+            .detailed-plans-table .table-cell:nth-child(1)::before { content: "Term: "; }
+            .detailed-plans-table .table-cell:nth-child(2)::before { content: "Return Type: "; }
+            .detailed-plans-table .table-cell:nth-child(3)::before { content: "Monthly ROI: "; }
+            .detailed-plans-table .table-cell:nth-child(4)::before { content: "Total ROI: "; }
+            .detailed-plans-table .table-cell:nth-child(5)::before { content: "Tax: "; }
+            .detailed-plans-table .table-cell:nth-child(6)::before { content: "Lock-in: "; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .plan-card {
+                max-width: 100%;
+            }
+        }
+
+        /* --- Minor CSS Tweaks for better aesthetics --- */
+        /* Center content better on smaller screens */
+        .main-header, .hero-content, .hero-stats, .plans-container, .comparison-table, .testimonials-container, .cta-container, .footer-content {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* A little more padding for the logo */
+        .logo {
+            padding: 10px 0;
+        }
+
+        /* Hamburger menu for mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 4px 0;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 10px 5%;
+            }
+
+            .main-nav {
+                flex-direction: column;
+                position: absolute;
+                top: 80px; /* Adjust based on your header height */
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                height: 0;
+                overflow: hidden;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .main-nav.active {
+                height: 250px; /* Adjust height based on number of links */
+            }
+
+            .main-nav a {
+                width: 100%;
+                padding: 15px 5%;
+                text-align: center;
+                border-radius: 0;
+                background-color: transparent !important;
+            }
+            .main-nav a:hover {
+                background-color: var(--cta-button-hover) !important;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .logo {
+                height: 60px; /* Smaller logo on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="logo-link">
+            <img src="https://via.placeholder.com/200x100?text=Logo" alt="Company Logo" class="logo">
+        </a>
+        <nav class="main-nav">
+            <a href="#">Home</a>
+            <a href="#">Plans</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#" class="cta-nav">Sign Up</a>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Invest in Your <span>Future</span>. Today.</h1>
+                <p class="hero-subtitle">
+                    Our platform helps you grow your wealth with smart and secure investment plans.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Security</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">25%</div>
+                        <div class="stat-label">Avg. ROI</div>
+                    </div>
+                </div>
+                <button class="hero-cta">Get Started</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/600x400?text=Hero+Image" alt="Investment Chart">
+            </div>
+        </section>
+
+        <section class="investment-plans">
+            <h2 class="section-title">Choose Your <span>Investment Plan</span></h2>
+            <div class="plans-container">
+                <div class="plan-card">
+                    <h3>Basic Plan</h3>
+                    <div class="plan-roi">1.5%</div>
+                    <p class="plan-details">Monthly Return on Investment</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle"></i> Minimum Investment: $100</li>
+                        <li><i class="fas fa-check-circle"></i> Term: 12 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Monthly Payout</li>
+                        <li><i class="fas fa-check-circle"></i> Support: Email</li>
+                    </ul>
+                    <button class="plan-button">Choose Basic</button>
+                </div>
+
+                <div class="plan-card popular">
+                    <span class="popular-badge">Popular</span>
+                    <h3>Standard Plan</h3>
+                    <div class="plan-roi">2.5%</div>
+                    <p class="plan-details">Monthly Return on Investment</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle"></i> Minimum Investment: $500</li>
+                        <li><i class="fas fa-check-circle"></i> Term: 24 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Monthly Payout</li>
+                        <li><i class="fas fa-check-circle"></i> Support: Live Chat</li>
+                    </ul>
+                    <button class="plan-button">Choose Standard</button>
+                </div>
+
+                <div class="plan-card">
+                    <h3>Premium Plan</h3>
+                    <div class="plan-roi">4.0%</div>
+                    <p class="plan-details">Monthly Return on Investment</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle"></i> Minimum Investment: $2000</li>
+                        <li><i class="fas fa-check-circle"></i> Term: 36 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Quarterly Payout</li>
+                        <li><i class="fas fa-check-circle"></i> Support: Dedicated Manager</li>
+                    </ul>
+                    <button class="plan-button">Choose Premium</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-section">
+            <h2 class="section-title">Compare Our <span>Plans</span></h2>
+            <div class="comparison-table">
+                <div class="table-row header">
+                    <div class="table-cell">Features</div>
+                    <div class="table-cell">Basic Plan</div>
+                    <div class="table-cell highlight">Standard Plan</div>
+                    <div class="table-cell">Premium Plan</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell feature">Monthly ROI</div>
+                    <div class="table-cell">1.5%</div>
+                    <div class="table-cell highlight">2.5%</div>
+                    <div class="table-cell">4.0%</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell feature">Minimum Investment</div>
+                    <div class="table-cell">$100</div>
+                    <div class="table-cell highlight">$500</div>
+                    <div class="table-cell">$2000</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell feature">Term</div>
+                    <div class="table-cell">12 Months</div>
+                    <div class="table-cell highlight">24 Months</div>
+                    <div class="table-cell">36 Months</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell feature">Payout Frequency</div>
+                    <div class="table-cell">Monthly</div>
+                    <div class="table-cell highlight">Monthly</div>
+                    <div class="table-cell">Quarterly</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial-section">
+            <h2 class="section-title">What Our <span>Clients Say</span></h2>
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "I was skeptical at first, but this platform has exceeded my expectations. The returns are consistent, and the support team is incredibly helpful."
+                    </p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Anjali Sharma</span>
+                        <span class="author-details">Successful Investor</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "The Standard Plan was the perfect choice for me. I've seen my wealth grow steadily, and the user interface is so easy to navigate."
+                    </p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Rohan Gupta</span>
+                        <span class="author-details">Entrepreneur</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2>Ready to Start <span>Investing?</span></h2>
+                <p>Join thousands of happy clients and secure your financial future today. It's fast, easy, and secure.</p>
+                <form class="cta-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Sign Up Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://via.placeholder.com/200x100?text=Logo" alt="Company Logo">
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">Investment Plans</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Investment Ave, Financial City, 10001</p>
+                <p><i class="fas fa-phone-alt"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@company.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Company. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mainNav = document.querySelector('.main-nav');
+
+        mobileMenu.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
